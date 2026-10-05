@@ -494,7 +494,7 @@ main[id] {
   pointer-events: none;
 }
 
-/* Composition 1: Left visual, right info (RoboNova) */
+/* Composition 1: Left visual, right info (Robotics Hub) */
 .p1 .visual {
   grid-column: 1 / 9;
   background: var(--blue);
@@ -558,14 +558,19 @@ main[id] {
 }
 
 .p1 .art-type {
-  left: -0.03em;
-  bottom: -0.02em;
+  left: -0.02em;
+  bottom: 0;
+  font-size: clamp(74px, 10.5vw, 150px);
+  line-height: 0.8;
   color: var(--paper);
 }
 
 .p2 .art-type {
-  right: -0.02em;
-  top: 0.08em;
+  right: 1.5%;
+  top: 10px;
+  font-size: clamp(105px, 10.8vw, 148px);
+  line-height: 0.8;
+  letter-spacing: -0.06em;
   writing-mode: vertical-rl;
   color: var(--ink);
 }
@@ -578,9 +583,10 @@ main[id] {
 }
 
 .p4 .art-type {
-  right: 2%;
-  bottom: 2%;
+  right: 2.5%;
+  bottom: 2.5%;
   color: var(--ink);
+  z-index: 1;
 }
 
 .art-window {
@@ -591,10 +597,10 @@ main[id] {
 }
 
 .p1 .art-window {
-  width: 40%;
-  height: 56%;
-  right: 9%;
-  top: 14%;
+  width: 39%;
+  height: 50%;
+  right: 8%;
+  top: 2%;
   background: linear-gradient(135deg, var(--paper) 50%, var(--lime) 50%);
 }
 
@@ -1226,6 +1232,10 @@ main[id] {
     min-height: 400px;
     transform: none !important;
   }
+  .p2 .art-type {
+    font-size: 94px;
+    top: 8px;
+  }
   .p1 .project-info,
   .p2 .project-info,
   .p3 .project-info,
@@ -1419,15 +1429,15 @@ main[id] {
       <h2 class="section-title reveal">Selected<br>Work</h2>
     </div>
 
-    <!-- Project 01: RoboNova (Composition 1: Left visual, right info) -->
+    <!-- Project 01: Robotics Hub (Composition 1: Left visual, right info) -->
     <article class="project p1 grid reveal">
-      <div class="visual project-hover" aria-label="RoboNova visual artwork">
-        <div class="art-type">Robo<br>Nova</div>
+      <div class="visual project-hover" aria-label="Robotics Hub visual artwork">
+        <div class="art-type">Robot<br>Hub</div>
         <div class="art-window"></div>
       </div>
       <div class="project-info">
         <div class="project-num">01</div>
-        <h3 class="project-title">RoboNova</h3>
+        <h3 class="project-title">Robotics Hub</h3>
         <div class="project-meta mono">
           <span>Robotics &amp; Hardware</span>
           <span>2026</span>
@@ -1435,7 +1445,7 @@ main[id] {
         <p class="project-desc">
           Hardware-software autonomous robotics platform featuring multi-DOF kinematics, closed-loop motor drivers, and telemetry running a Sense → Think → Act loop.
         </p>
-        <a class="text-link" href="https://github.com/24pwai0015-max" target="_blank" rel="noopener noreferrer" aria-label="View RoboNova project - Private hardware repository">
+        <a class="text-link" href="https://github.com/24pwai0015-max" target="_blank" rel="noopener noreferrer" aria-label="View Robotics Hub project - Private hardware repository">
           [Private Hardware Repo / Profile] <span>→</span>
         </a>
       </div>
@@ -1488,7 +1498,7 @@ main[id] {
     <!-- Project 04: Data Analytics & EDA (Composition 4: Asymmetric coral visual, overlapping paper info) -->
     <article class="project p4 grid reveal">
       <div class="visual project-hover" aria-label="Data Analytics and EDA visual artwork">
-        <div class="art-type">Data<br>EDA</div>
+        <div class="art-type">EDA</div>
         <div class="art-window"></div>
       </div>
       <div class="project-info">
@@ -1570,7 +1580,7 @@ main[id] {
         <div class="time-row">
           <span class="mono">2024—Now</span>
           <h3>Independent AI Engineer</h3>
-          <p>Architecting RoboNova kinematics and Nexus AI agent platform.</p>
+          <p>Architecting Robotics Hub kinematics and Nexus AI agent platform.</p>
         </div>
       </div>
     </div>
