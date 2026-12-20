@@ -1,3 +1,4 @@
+let night=true,docked=false,dockTime=0,approach=0,power=0
 const c=document.querySelector('canvas').getContext('2d'), blue='#213cf5',paper='#faf9f6',ice='#e5ebff',tau=2*Math.PI
 const fade=x=>Math.min(1,Math.max(0,x)), ease=x=>fade(x)**2*(3-2*fade(x))
 function stroke(fill,w=1.5,col=blue){
@@ -82,9 +83,10 @@ function draw(t){
  c.save();c.globalAlpha=alpha;c.translate(316-40*(size-1),58+10*(1-alpha));c.scale((.93+.07*alpha)*size,(.93+.07*alpha)*size)
  c.font='500 24px Arial, sans-serif';c.textAlign='center';c.textBaseline='middle'
  const w=c.measureText(text).width+40
- box(-w/2,-24,w,48,18,paper,1.85)
- path('M-40 24l-13 12 2 -13',paper,1.8)
- c.fillStyle=blue;c.fillText(text,0,1);c.restore()
+ const bkg=night?'#132442':paper
+ box(-w/2,-24,w,48,18,bkg,1.85)
+ path('M-40 24l-13 12 2 -13',bkg,1.8)
+ c.fillStyle=night?"#d9e9ff":blue;c.fillText(text,0,1);c.restore()
  }
  greet('Hi, I’m Nova!',e(.77,1.04)-e(2.17,2.42))
  greet('Let’s dive in!',e(2.47,2.72)-e(4.1,4.42))
@@ -92,6 +94,14 @@ function draw(t){
 const motion=matchMedia('(prefers-reduced-motion: reduce)')
 
 const $=s=>document.querySelector(s),guide=$('#guide'),slot=$('#slot'),note=$('#note'),bot=$('#bot'),voice=$('#voice'),hide=$('#hide'),items=[...document.querySelectorAll('article')]
+const theme=$('#theme'),charge=$('#charge'),statusLabel=$('#state')
+theme.onclick=()=>{
+ night=document.documentElement.classList.toggle('night')
+ const label=night?'Switch to light theme':'Switch to dark theme'
+ document.querySelector('meta[name="theme-color"]').content=night?'#0b1120':'#faf9f6'
+ theme.title=label;theme.setAttribute('aria-label',label)
+ wake()
+}
 const synth=window.speechSynthesis
 let enabled=false,hidden=false,active=-1,timer,frame,start=performance.now(),gx=.87,gy=0,mx,my,sy=scrollY,old=0
 function speak(){
@@ -126,16 +136,55 @@ function makeRover(){
  shape.moveTo(-x+r,-z);shape.lineTo(x-r,-z);shape.quadraticCurveTo(x,-z,x,-z+r);shape.lineTo(x,z-r);shape.quadraticCurveTo(x,z,x-r,z);shape.lineTo(-x+r,z);shape.quadraticCurveTo(-x,z,-x,z-r);shape.lineTo(-x,-z+r);shape.quadraticCurveTo(-x,-z,-x+r,-z)
  const o=mesh(g,new T.ExtrudeGeometry(shape,{depth:h,bevelSize:.026,bevelThickness:.024,bevelSegments:3}),m,0,y-h/2,0);o.rotation.x=-Math.PI/2;return o
  }
- scene.add(new T.HemisphereLight(0xffffff,0xe0e6ff,1.9))
+ const sky=new T.HemisphereLight(0xffffff,0xe0e6ff,1.9);scene.add(sky)
  scene.add(set(new T.DirectionalLight(0xfffafa,2.15),-4,7,3))
  scene.add(set(new T.DirectionalLight(0xafcfff,1.15),3,2,-4))
  const road=group(scene),marks=[]
  const edge=flat(0xbecce3),dash=flat(0x9baecc)
+ // Feather only the lane markings, leaving the rover and its lights sharp.
+ for(const paint of [edge,dash]){
+  paint.transparent=true
+  paint.depthWrite=false
+  paint.onBeforeCompile=shader=>{
+   shader.fragmentShader=shader.fragmentShader.replace('#include <opaque_fragment>',
+   'diffuseColor.a *= 1.0-smoothstep(0.14,0.43,abs(gl_FragCoord.y / 638.0 - 0.40));\n#include <opaque_fragment>')
+  }
+ }
  for(const side of [-1,1]){
  block(road,edge,side*2.06,0,0,.015,.005,16)
  for(let j=-7;j<=7;j++)marks.push([block(road,dash,side*1.91,.006,0,.04,.005,.4),j])
  }
  const rig=group(scene),chassis=group(rig),wheels=[]
+ const lampGroup=group(chassis)
+ const beamCanvas=document.createElement('canvas')
+ beamCanvas.width=128;beamCanvas.height=256
+ const beamCtx=beamCanvas.getContext('2d')
+ for(let j=0;j<256;j++){
+  const f=j/255,width=13+50*f,grad=beamCtx.createLinearGradient(64-width,0,64+width,0)
+  for(const [v,a] of [[0,0],[.25,.5],[.5,1],[.75,.5],[1,0]])grad.addColorStop(v,'rgba(129,204,255,'+a+')')
+  beamCtx.globalAlpha=.64*(1-f)**1.7;beamCtx.fillStyle=grad;beamCtx.fillRect(0,j,128,1)
+ }
+ const beamMat=new T.MeshBasicMaterial({map:new T.CanvasTexture(beamCanvas),transparent:true,blending:T.AdditiveBlending,depthWrite:false,side:T.DoubleSide})
+ const halo=document.createElement('canvas');halo.width=halo.height=96
+ const hc=halo.getContext('2d'),hg=hc.createRadialGradient(48,48,0,48,48,48)
+ hg.addColorStop(0,'white');hg.addColorStop(.2,'#a4e7ff');hg.addColorStop(.55,'#459aff55');hg.addColorStop(1,'#007aff00');hc.fillStyle=hg;hc.fillRect(0,0,96,96)
+ const glowMat=new T.SpriteMaterial({map:new T.CanvasTexture(halo),blending:T.AdditiveBlending,transparent:true,depthWrite:false})
+ for(const s of [-1,1]){
+  const beam=group(lampGroup,.47*s,.94,1.43)
+  beam.rotation.y=.10*s
+  const pool=mesh(beam,new T.PlaneGeometry(1.96,2.25),beamMat,0,-.33,1.08)
+  pool.rotation.x=-Math.PI/2+.30
+  const glow=new T.Sprite(glowMat);glow.scale.set(.94,.51,1);beam.add(glow)
+ }
+ const deck=group(scene),platform=flat(0x182945),rim=flat(0x61ecca),bars=[]
+ shell(deck,platform,-.105,3.34,3.85,.13,.31)
+ for(const side of [-1,1]){
+  block(deck,rim,1.58*side,-.003,0,.044,.022,3.25)
+  for(const end of [-1,1])block(deck,rim,1.27*side,-.004,1.78*end,.43,.02,.05)
+ }
+ for(let i=0;i<6;i++)bars.push(block(deck,rim,(i-2.5)*.228,.012,1.72,.164,.03,.082))
+
+
  const tex=document.createElement('canvas');tex.width=tex.height=128
  const ctx=tex.getContext('2d'),gradient=ctx.createRadialGradient(64,64,0,64,64,64)
  gradient.addColorStop(0,'rgba(15,26,69,.38)');gradient.addColorStop(.65,'rgba(24,42,75,.16)');gradient.addColorStop(1,'rgba(15,26,69,0)')
@@ -195,34 +244,47 @@ function makeRover(){
  const wrap=a=>Math.atan2(Math.sin(a),Math.cos(a))
  return (now,dt,t,reduced)=>{
  const delta=sy-last;last=sy
- if(sy<3)turn=-.76
+ if(docked)turn=0;else if(sy<3)turn=-.76
  else if(Math.abs(delta)>.02)turn=delta>0?0:Math.PI
  const angle=wrap(turn-heading),steer=reduced?angle:Math.sign(angle)*Math.min(Math.abs(angle),dt*.006)
  heading+=steer;rig.rotation.y=heading
  // Hold the travel distance through a skid-steer pivot, then ease into the lane.
  const aligned=Math.max(0,1-Math.abs(wrap(turn-heading))/.48)
- const step=reduced?0:Math.max(-dt*.012,Math.min(dt*.012,(sy*.009-distance)*(1-Math.exp(-dt/92))*aligned))
+ const step=docked?(distance=sy*.009,0):reduced?0:Math.max(-dt*.012,Math.min(dt*.012,(sy*.009-distance)*(1-Math.exp(-dt/92))*aligned))
  distance+=step
  for(const [o,j] of marks)o.position.z=j*.92-distance%.92
  for(const [o,side] of wheels)o.rotation.x+=(step*Math.cos(heading)-side*1.13*steer)/.465
- road.visible=innerWidth<=700 && sy>4
+ const lane=ease(sy/160)*(1-approach)
+ road.visible=lane>.001
+ edge.opacity=lane*.63
+ dash.opacity=lane*.93
  const moving=Math.min(1,Math.abs(step)*6)
  chassis.position.y=.28*.015*Math.sin(distance*11)*moving
  chassis.rotation.x=.013*moving*Math.cos(distance*6)
- 
+
  const k=ease(sy/230)
  const elev=.51+k*.45
  set(cam,0,.72+Math.sin(elev)*10,Math.cos(elev)*10);cam.lookAt(0,.72,0)
- cam.zoom=1.03+.12*k;cam.updateProjectionMatrix()
+ cam.zoom=1.03+.12*k-.14*approach;cam.updateProjectionMatrix()
  const smooth=1-Math.exp(-dt/165)
  const lock=now-pointerTime<1800
  let target=t<5.25?-.95*(1-ease((t-.25)/.7)):lock?-gx*1.33:yaw+dt*.00112
- if(reduced)target=0
- yaw+=reduced?-yaw:lock||t<5.25?wrap(target-yaw)*smooth:dt*.00112
+ if(reduced||docked)target=0
+ yaw+=reduced?-yaw:lock||docked||t<5.25?wrap(target-yaw)*smooth:dt*.00112
  swivel.rotation.y=yaw-heading
  camera.rotation.x=t<5.25?-.32+.26*Math.exp(-((t-1.26)**2)/.035):-.42+(lock?gy*.44:0)
- sensor.visible=t>=5.25&&!reduced
+ sensor.visible=t>=5.25&&!reduced&&!docked
  led.color.setHex(t<.26?0x405675:0x51eeff)
+
+ sky.intensity=night?.8:1.9
+ edge.color.setHex(night?0x364967:0xbecce3);dash.color.setHex(night?0x52688a:0x9baecc)
+ lampGroup.visible=night&&!docked
+ deck.visible=approach>.001
+ deck.position.z=(1-approach)*5.2
+ platform.color.setHex(night?0x182945:0xdce5f4)
+ rim.color.setHex(docked?(night?0x61ecca:0x098b73):0x588ffb)
+ if(docked)led.color.copy(rim.color)
+ bars.forEach((bar,i)=>bar.visible=power*6>i)
  renderer.render(scene,cam);return {heading,yaw,roll:wheels[0][0].rotation.x,distance}
  }
 }
@@ -253,6 +315,18 @@ function step(now){
  if(idx>=0)start=-10000
  if(enabled)synth.cancel();speak()
  }
+ const remaining=max-sy
+ approach=reduced?Number(remaining<30):ease(1-remaining/Math.min(340,h*.41))
+ const parked=idx===items.length-1&&remaining<16
+ if(parked!==docked){
+   docked=parked;dockTime=now;charge.hidden=!parked
+ }
+ if(docked){
+  power=reduced?1:Math.min(1,.16+(now-dockTime)/7000)
+  charge.style.setProperty('--fill',power)
+  const message=power>=1?'Charged':'Charging'
+  if(statusLabel.textContent!==message)statusLabel.textContent=message
+ }else power=0
  const compact=mobile&&active>=0
  const width=compact?w:mobile?r.width:Math.min(r.width,h*.51)
  const x=compact?0:r.left+(r.width-width)/2
@@ -273,7 +347,7 @@ function step(now){
    if(!drive || t<5.25) draw(t)
    else c.clearRect(0,0,c.canvas.width,c.canvas.height)
  }
- if((drive&&!reduced&&!hidden&&!document.hidden)||t<5.25||Math.abs(sy-scrollY)>.25||Math.abs(tx-gx)+Math.abs(ty-gy)>.003)wake()
+ if((drive&&!reduced&&!hidden&&!document.hidden)||(docked&&power<1&&!hidden)||t<5.25||Math.abs(sy-scrollY)>.25||Math.abs(tx-gx)+Math.abs(ty-gy)>.003)wake()
 }
 addEventListener('pointermove',ev=>{if(ev.pointerType==='mouse'){pointerTime=performance.now();mx=ev.clientX;my=ev.clientY;wake()}},{passive:true})
 document.documentElement.onpointerleave=()=>{mx=my=null;wake()}
@@ -287,11 +361,6 @@ motion.addEventListener('change',wake)
 bot.onclick=()=>{if(active<0)start=performance.now();else if(enabled)speak();else note.animate?.([{opacity:.35},{opacity:1}],{duration:250});wake()}
 wake()
 
-/* Map the entire document, including expanded project notes, in page coordinates. */
-const route = document.createElementNS('http://www.w3.org/2000/svg','svg')
-route.id='journey'
-route.setAttribute('aria-hidden','true')
-document.body.prepend(route)
 const main=document.querySelector('main')
 const stops=items.map((item,i)=>{
  const a=document.createElement('a')
@@ -302,46 +371,15 @@ const stops=items.map((item,i)=>{
  return a
 })
 function mapRoute(){
- const mobile=innerWidth<=700, bounds=main.getBoundingClientRect()
- const w=document.documentElement.clientWidth, h=main.offsetHeight
- const left=bounds.left*.48, end=bounds.left-(mobile?3:10)
- const start=document.querySelector('header').offsetHeight/2
- const foot=document.querySelector('footer').getBoundingClientRect()
- const bottom=foot.top+scrollY+46
- const turn=Math.max(1,Math.min(34,end-left))
- const slotRect=slot.getBoundingClientRect()
- const center=slotRect.left+slotRect.width/2
- const half=Math.min(slotRect.width,innerHeight*.51)*.354
- const top=start*2+9, base=foot.top+scrollY-10
- const west='M '+end+' '+start+' H '+(left+turn)+' Q '+left+' '+start+' '+left+' '+(start+turn)+' V '+(bottom-turn)+' Q '+left+' '+bottom+' '+(left+turn)+' '+bottom+' H '+end
- const right=w-left
- const east='M '+(w-end)+' '+start+' H '+(right-turn)+' Q '+right+' '+start+' '+right+' '+(start+turn)+' V '+(bottom-turn)+' Q '+right+' '+bottom+' '+(right-turn)+' '+bottom+' H '+(w-end)
- route.setAttribute('width',w)
- route.setAttribute('height',h)
- let svg=''
- const line=(d,cls)=>{svg+='<path class="'+cls+'" d="'+d+'"/>'}
- line(west,'rail')
- line(east,'rail')
- const dot=(x,y)=>{svg+='<circle cx="'+x+'" cy="'+y+'" r="3" class="station"/>'}
- dot(end,start);dot(end,bottom);dot(w-end,start);dot(w-end,bottom)
- const headerY=top
- if(!mobile){
-  // The two shoulders bend into the outer rails just below the navigation.
-  const a=center-half,b=center+half, bend=Math.min(56,half*.6)
-  for(const side of [-1,1]){
-   const from=side<0?left:right, x=side<0?a:b
-   const radius=Math.min(bend,Math.abs(x-from)*.55)
-   const pathAt=(pos)=>'M '+from+' '+headerY+' H '+(pos+side*radius)+' Q '+pos+' '+headerY+' '+pos+' '+(headerY+radius)+' V '+(base-radius)+' Q '+pos+' '+base+' '+(pos+side*radius)+' '+base+' H '+from
-   line(pathAt(x),'shoulder')
-   line('M '+(x-side*9)+' '+(headerY+radius)+' V '+(base-radius),'stripe')
-  }
- }
+ const bounds=main.getBoundingClientRect()
+ const left=bounds.left*.48
+ const half=Math.min(slot.getBoundingClientRect().width,innerHeight*.51)*.354
  stops.forEach((link,i)=>{
   const heading=items[i].querySelector('.over,h3').getBoundingClientRect()
   link.style.top=(heading.top+scrollY+heading.height/2)+'px'
   link.style.left=(left-bounds.left)+'px'
  })
- route.innerHTML=svg
+
  guide.style.setProperty('--lane',Math.floor(half*2-18)+'px')
  wake()
 }

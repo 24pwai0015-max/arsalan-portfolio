@@ -1,11 +1,12 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="night">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Muhammad Arsalan · Applied AI Engineer</title>
 <meta name="description" content="Muhammad Arsalan, applied AI engineer in Peshawar. Explore machine learning, computer vision and robotics projects with Nova.">
-<meta name="theme-color" content="#faf9f6">
+<meta name="theme-color" content="#0b1120">
+
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="stylesheet" href="/css/portfolio.css">
 <script defer src="/js/three.min.js"></script>
@@ -16,7 +17,7 @@
 <header><a class="logo" href="#" aria-label="Home">MA<b>.</b></a>
 
 <nav><a href="#work">Work</a><a href="#lab">Lab</a><a href="#about">About</a><a href="/cv">CV ↗</a><a href="#contact">Contact</a>
-</nav></header>
+<button id="theme" aria-label="Switch to light theme" title="Switch to light theme"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" aria-hidden="true"><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g><path class="moon" d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"/></svg></button></nav></header>
 
 <section class="intro"><div><h1>Muhammad Arsalan<b>.</b></h1>
 <p>Applied AI Engineer</p><a class="cta" href="#work">View work <span>↓</span></a></div>
@@ -24,13 +25,13 @@
 </section>
 <aside id="guide" aria-label="Nova, portfolio guide"><div id="note"></div>
 <button id="bot" aria-label="Replay Nova’s greeting"><canvas width="1000" height="840" aria-hidden="true"></canvas></button>
-<div id="tools"><button id="voice" aria-pressed="false">Voice off</button><button id="hide">Hide Nova</button></div></aside>
+<div id="charge" role="status" hidden><span class="battery"></span><span id="state"></span></div><div id="tools"><button id="voice" aria-pressed="false">Voice off</button><button id="hide">Hide Nova</button></div></aside>
 
 <section id="work"><h2>Selected work</h2>
 <article id="project-1" data-line="The robot can pause a delivery, recharge and finish the trip."><div class="over"><svg aria-hidden="true" viewBox="0 0 32 32"><path d="M3 24h8q4 0 4-4V10q0-4 4-4h9 M4 20v8 M26 3l3 3-3 3"/></svg>01 &nbsp;/&nbsp; Robotics simulation</div>
 <h3>DuneSense</h3>
 <p>A virtual rover that recognizes flooring, adjusts its speed and heads back to charge before a delivery runs short on power.</p>
- 
+
 <details>
 <summary>Project notes</summary>
 <p>Co-developed with Muhammad Aizaz. A convolutional network classifies tile and carpet. A second network estimates battery drain from recorded telemetry. A* plans the route in the 3D villa.</p>
@@ -40,7 +41,7 @@
 <article id="project-2" data-line="The model found 37 declining pages in its top 50. The rules found 12."><div class="over"><svg aria-hidden="true" viewBox="0 0 32 32"><path d="M4 27V16h5v11zM14 27V10h5v17zM24 27V4h5v23z"/></svg>02 &nbsp;/&nbsp; Machine learning internship</div>
 <h3>FlyRank</h3>
 <p>Which 50 pages should an editor review first? I ranked 30,000 content records to find pages losing traffic.</p>
- 
+
 <details>
 <summary>Project notes</summary>
 <p>I removed features that revealed the target and compared a random forest, decision tree and logistic regression on held-out clients.</p>
@@ -50,7 +51,7 @@
 <article id="project-3" data-line="The router picks a tool from the request, so users can stay in one conversation."><div class="over"><svg aria-hidden="true" viewBox="0 0 32 32"><path d="M3 16h7c7 0 5-11 12-11h6M10 16h18M10 16c7 0 5 11 12 11h6M25 2l3 3-3 3M25 13l3 3-3 3M25 24l3 3-3 3"/></svg>03 &nbsp;/&nbsp; AI applications</div>
 <h3>Nexus AI</h3>
 <p>One interface for chat, web search, image generation and documents.</p>
- 
+
 <details>
 <summary>Project notes</summary>
 <p>I built a FastAPI gateway with rule-based intent routing, streaming responses and persistent SQLite sessions. A Python SDK exposes the same tools to developers.</p>
@@ -60,7 +61,7 @@
 <article id="project-4" data-line="The tests check that a second scan won’t mark someone present twice."><div class="over"><svg aria-hidden="true" viewBox="0 0 32 32"><path d="M4 11V4h7M21 4h7v7M4 21v7h7M21 28h7v-7M10 16l4 4 8-8"/></svg>04 &nbsp;/&nbsp; Computer vision</div>
 <h3>AI Attendance</h3>
 <p>A local check-in system that pairs face recognition with an attendance dashboard.</p>
- 
+
 <details>
 <summary>Project notes</summary>
 <p>Students sign in with a password. With consent, a local camera captures images for attendance matching using OpenCV’s LBPH recognizer.</p>
@@ -70,7 +71,7 @@
 <article id="project-5" data-line="One method put nearly every sample in a single cluster. Its score alone hid the problem."><div class="over"><svg aria-hidden="true" viewBox="0 0 32 32"><path d="M4 27v-9h8v9M20 27V12h8v15M8 18V5h16v7"/></svg>05 &nbsp;/&nbsp; Data mining</div>
 <h3>Wine clustering</h3>
 <p>I compared four ways to group wines using their chemical profiles.</p>
- 
+
 <details>
 <summary>Project notes</summary>
 <p>I compared single, complete, average and Ward linkage across two to eight clusters. Dendrograms and silhouette plots show how each method groups the same samples.</p>
@@ -80,7 +81,7 @@
 <article id="project-6" data-line="Price and delivery rating had very little correlation in this dataset."><div class="over"><svg aria-hidden="true" viewBox="0 0 32 32"><path d="M3 27h25M4 27V4M8 19h2M14 9h2M20 21h2M23 8h2M25 16h2M10 13h2M15 23h2"/></svg>06 &nbsp;/&nbsp; Data analytics</div>
 <h3>Zomato</h3>
 <p>Does a higher price mean better ratings? I explored 8,921 Bengaluru restaurant listings.</p>
- 
+
 <details>
 <summary>Project notes</summary>
 <p>I cleaned restaurant records, split cuisine lists into individual entries and compared ratings across price bands. Two dashboards show pricing, cuisine and neighborhood patterns.</p>
@@ -90,7 +91,7 @@
 <article id="project-7" data-line="This is the early hardware work behind the move from simulation to a physical robot."><div class="over"><svg aria-hidden="true" viewBox="0 0 32 32"><path d="M7 7h18v18H7zM12 12h8v8h-8zM12 3v4M20 3v4M3 12h4M3 20h4M12 25v4M20 25v4M25 12h4M25 20h4"/></svg>07 &nbsp;/&nbsp; Robotics · In progress</div>
 <h3>RoboNova</h3>
 <p>My engineering journal, from motor fundamentals to circuits and power distribution.</p>
- 
+
 <details>
 <summary>Project notes</summary>
 <p>I’m documenting actuators, sensors, power supplies and troubleshooting as I learn how the parts fit together.</p>
@@ -120,7 +121,7 @@
 <div class="history"><a href="#project-2">FlyRank ↗</a><span>Applied ML intern</span><strong>UET Peshawar</strong><span>BS Artificial Intelligence</span></div>
 
 </article>
-<article id="contact" data-line="Thanks for exploring. You can email Arsalan directly.">
+<article id="contact" data-line="Journey complete. Let’s build something together.">
 <h3>Say hello<b>.</b></h3>
 <p>Open to applied AI roles and internships.</p>
 <a class="mail" href="mailto:arsalan.vault@gmail.com">arsalan.vault@gmail.com ↗</a><div class="social"><a href="https://github.com/24pwai0015-max" target="_blank" rel="noopener noreferrer">GitHub <i aria-hidden="true">↗</i></a><a href="https://www.linkedin.com/in/muhammad-arsalan-a16546384" target="_blank" rel="noopener noreferrer">LinkedIn <i aria-hidden="true">↗</i></a><a href="/cv" target="_blank" rel="noopener noreferrer">CV <i aria-hidden="true">↗</i></a></div>
