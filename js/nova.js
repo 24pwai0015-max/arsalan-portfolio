@@ -205,7 +205,7 @@ function makeRover(){
  distance+=step
  for(const [o,j] of marks)o.position.z=j*.92-distance%.92
  for(const [o,side] of wheels)o.rotation.x+=(step*Math.cos(heading)-side*1.13*steer)/.465
- road.visible=sy>4
+ road.visible=innerWidth<=700 && sy>4
  const moving=Math.min(1,Math.abs(step)*6)
  chassis.position.y=.28*.015*Math.sin(distance*11)*moving
  chassis.rotation.x=.013*moving*Math.cos(distance*6)
@@ -246,7 +246,7 @@ function step(now){
  if(scrollY>=max-3)idx=items.length-1
  if(scrollY<16)idx=-1
  if(idx!==active){
- active=idx;guide.classList.toggle('active',idx>=0)
+ active=idx;markStop(idx);guide.classList.toggle('active',idx>=0)
  note.textContent=idx<0?'':items[idx].dataset.line
  note.style.animation='none';void note.offsetWidth;note.style.animation=''
  bot.title=idx<0?'Replay greeting':'Nova';bot.setAttribute('aria-label',idx<0?'Replay Nova’s greeting':'Nova — '+note.textContent)
@@ -257,7 +257,8 @@ function step(now){
  const width=compact?w:mobile?r.width:Math.min(r.width,h*.51)
  const x=compact?0:r.left+(r.width-width)/2
  const landing=mobile?r.top:Math.min(r.top+scrollY+(r.height-width*.84)/2,h-width*.84-42)
- const y=compact?0:mobile?landing:landing+(reduced?0:(h-width*.84-56-landing)*progress)
+ const arrival=landing+(reduced?0:(h-width*.84-56-landing)*progress)
+ const y=compact?0:mobile?landing:Math.min(arrival,document.querySelector('footer').getBoundingClientRect().top-width*.84-45)
  guide.style.width=width+'px'
  guide.style.transform='translate3d('+x+'px,'+y+'px,0)'
  const t=reduced?6:Math.max(0,(now-start)/1000)
@@ -285,3 +286,72 @@ document.querySelectorAll('details').forEach(d=>d.addEventListener('toggle',wake
 motion.addEventListener('change',wake)
 bot.onclick=()=>{if(active<0)start=performance.now();else if(enabled)speak();else note.animate?.([{opacity:.35},{opacity:1}],{duration:250});wake()}
 wake()
+
+/* Map the entire document, including expanded project notes, in page coordinates. */
+const route = document.createElementNS('http://www.w3.org/2000/svg','svg')
+route.id='journey'
+route.setAttribute('aria-hidden','true')
+document.body.prepend(route)
+const main=document.querySelector('main')
+const stops=items.map((item,i)=>{
+ const a=document.createElement('a')
+ a.className='waypoint'
+ a.href='#'+(item.id||item.parentElement.id)
+ a.setAttribute('aria-label','Jump to '+item.querySelector('h3').textContent)
+ main.append(a)
+ return a
+})
+function mapRoute(){
+ const mobile=innerWidth<=700, bounds=main.getBoundingClientRect()
+ const w=document.documentElement.clientWidth, h=main.offsetHeight
+ const left=bounds.left*.48, end=bounds.left-(mobile?3:10)
+ const start=document.querySelector('header').offsetHeight/2
+ const foot=document.querySelector('footer').getBoundingClientRect()
+ const bottom=foot.top+scrollY+46
+ const turn=Math.max(1,Math.min(34,end-left))
+ const slotRect=slot.getBoundingClientRect()
+ const center=slotRect.left+slotRect.width/2
+ const half=Math.min(slotRect.width,innerHeight*.51)*.354
+ const top=start*2+9, base=foot.top+scrollY-10
+ const west='M '+end+' '+start+' H '+(left+turn)+' Q '+left+' '+start+' '+left+' '+(start+turn)+' V '+(bottom-turn)+' Q '+left+' '+bottom+' '+(left+turn)+' '+bottom+' H '+end
+ const right=w-left
+ const east='M '+(w-end)+' '+start+' H '+(right-turn)+' Q '+right+' '+start+' '+right+' '+(start+turn)+' V '+(bottom-turn)+' Q '+right+' '+bottom+' '+(right-turn)+' '+bottom+' H '+(w-end)
+ route.setAttribute('width',w)
+ route.setAttribute('height',h)
+ let svg=''
+ const line=(d,cls)=>{svg+='<path class="'+cls+'" d="'+d+'"/>'}
+ line(west,'rail')
+ line(east,'rail')
+ const dot=(x,y)=>{svg+='<circle cx="'+x+'" cy="'+y+'" r="3" class="station"/>'}
+ dot(end,start);dot(end,bottom);dot(w-end,start);dot(w-end,bottom)
+ const headerY=top
+ if(!mobile){
+  // The two shoulders bend into the outer rails just below the navigation.
+  const a=center-half,b=center+half, bend=Math.min(56,half*.6)
+  for(const side of [-1,1]){
+   const from=side<0?left:right, x=side<0?a:b
+   const radius=Math.min(bend,Math.abs(x-from)*.55)
+   const pathAt=(pos)=>'M '+from+' '+headerY+' H '+(pos+side*radius)+' Q '+pos+' '+headerY+' '+pos+' '+(headerY+radius)+' V '+(base-radius)+' Q '+pos+' '+base+' '+(pos+side*radius)+' '+base+' H '+from
+   line(pathAt(x),'shoulder')
+   line('M '+(x-side*9)+' '+(headerY+radius)+' V '+(base-radius),'stripe')
+  }
+ }
+ stops.forEach((link,i)=>{
+  const heading=items[i].querySelector('.over,h3').getBoundingClientRect()
+  link.style.top=(heading.top+scrollY+heading.height/2)+'px'
+  link.style.left=(left-bounds.left)+'px'
+ })
+ route.innerHTML=svg
+ guide.style.setProperty('--lane',Math.floor(half*2-18)+'px')
+ wake()
+}
+function markStop(idx){
+ stops.forEach((a,i)=>{
+  a.classList.toggle('visited',i<idx)
+  if(i===idx)a.setAttribute('aria-current','step')
+  else a.removeAttribute('aria-current')
+ })
+}
+new ResizeObserver(mapRoute).observe(main)
+addEventListener('resize',mapRoute)
+mapRoute()
