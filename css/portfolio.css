@@ -174,3 +174,7 @@ footer{border-top:0}
 .waypoint:before,.night .waypoint:before{width:6px;height:6px;background:var(--muted);opacity:.32;border:none;box-shadow:none}
 .waypoint.visited:before{background:var(--blue);opacity:.5}
 .waypoint[aria-current]:before,.night .waypoint[aria-current]:before,.waypoint:hover:before{background:var(--blue);opacity:1;box-shadow:0 0 0 4px var(--paper),0 0 0 5px var(--blue);border:0}
+
+.social .download{border:1px solid var(--blue);color:var(--blue);padding:8px 14px;border-radius:5px}
+.social .download:hover{background:var(--blue);color:var(--paper);text-decoration:none}
+.social:has(.download){align-items:center;row-gap:0}

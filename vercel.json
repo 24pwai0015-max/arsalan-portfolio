@@ -3,6 +3,12 @@
   "trailingSlash": false,
   "headers": [
     {
+      "source": "/Muhammad-Arsalan-CV.pdf",
+      "headers": [
+        { "key": "Content-Disposition", "value": "attachment; filename=\"Muhammad-Arsalan-CV.pdf\"" }
+      ]
+    },
+    {
       "source": "/(.*)",
       "headers": [
         {

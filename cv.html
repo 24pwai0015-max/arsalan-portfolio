@@ -3,667 +3,85 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Muhammad Arsalan — AI Engineer CV & Resume</title>
-<meta name="description" content="Curriculum Vitae of Muhammad Arsalan — AI Engineer specializing in autonomous multi-agent pipelines, machine learning, and robotics architectures.">
-<link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="alternate icon" href="favicon.ico">
+<title>Muhammad Arsalan | Applied AI Engineer CV</title>
+<meta name="description" content="Muhammad Arsalan’s experience as a Machine Learning Engineering Intern at FlyRank, selected projects, technical skills and education.">
+<link rel="icon" href="/favicon.svg">
 <style>
-/* ==========================================================================
-   ATS-FRIENDLY & MINIMALIST BLACK & WHITE CV DESIGN SYSTEM
-   Clean, accessible, high-contrast, ATS-scanner compatible, and print-ready.
-   ========================================================================== */
-:root {
-  --bg: #ffffff;
-  --text: #111827;
-  --text-muted: #4b5563;
-  --text-light: #6b7280;
-  --border: #e5e7eb;
-  --border-dark: #111827;
-  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  --font-mono: "Courier New", Courier, monospace;
-}
-
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-html {
-  scroll-behavior: smooth;
-  background-color: var(--bg);
-}
-
-body {
-  background-color: var(--bg);
-  color: var(--text);
-  font-family: var(--font-sans);
-  font-size: 15px;
-  line-height: 1.6;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-a {
-  color: var(--text);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  transition: color 0.15s ease;
-}
-
-a:hover {
-  color: #000000;
-}
-
-a:focus-visible,
-button:focus-visible {
-  outline: 2px solid #000000;
-  outline-offset: 2px;
-}
-
-/* ==========================================================================
-   TOP WEB TOOLBAR (Screen Only, hidden during print)
-   ========================================================================== */
-.cv-toolbar {
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  background: rgba(255, 255, 255, 0.96);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border-bottom: 1px solid var(--border);
-  padding: 12px 24px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.cv-toolbar-brand {
-  font-weight: 800;
-  font-size: 14px;
-  letter-spacing: -0.02em;
-  text-decoration: none;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.cv-toolbar-brand span {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: var(--text-muted);
-  font-weight: normal;
-}
-
-.cv-toolbar-actions {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  height: 36px;
-  padding: 0 16px;
-  border-radius: 4px;
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-  text-decoration: none;
-  transition: all 0.2s ease;
-  border: 1px solid var(--border-dark);
-}
-
-.btn-primary {
-  background: var(--text);
-  color: #ffffff;
-}
-
-.btn-primary:hover {
-  background: #000000;
-  color: #ffffff;
-}
-
-.btn-secondary {
-  background: #ffffff;
-  color: var(--text);
-  border-color: var(--border);
-}
-
-.btn-secondary:hover {
-  background: #f9fafb;
-  border-color: var(--border-dark);
-}
-
-/* ==========================================================================
-   MAIN CV DOCUMENT (A4 Proportion, ATS linear structure)
-   ========================================================================== */
-.cv-document {
-  max-width: 860px;
-  margin: 32px auto 80px;
-  padding: 48px 56px;
-  background: #ffffff;
-  border: 1px solid var(--border);
-}
-
-/* Header section */
-.cv-header {
-  border-bottom: 2px solid var(--border-dark);
-  padding-bottom: 24px;
-  margin-bottom: 28px;
-}
-
-.cv-name {
-  font-size: 34px;
-  font-weight: 800;
-  letter-spacing: -0.03em;
-  line-height: 1.1;
-  color: #000000;
-  margin-bottom: 6px;
-}
-
-.cv-title {
-  font-size: 16px;
-  font-weight: 600;
-  color: var(--text-muted);
-  margin-bottom: 16px;
-  letter-spacing: -0.01em;
-}
-
-.cv-contact-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 18px;
-  font-size: 13px;
-  color: var(--text-muted);
-}
-
-.cv-contact-item {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-}
-
-.cv-contact-item a {
-  color: var(--text);
-  text-decoration: none;
-  border-bottom: 1px solid var(--border);
-}
-
-.cv-contact-item a:hover {
-  border-color: var(--text);
-}
-
-/* Sections */
-.cv-section {
-  margin-bottom: 28px;
-}
-
-.cv-section:last-child {
-  margin-bottom: 0;
-}
-
-.section-title {
-  font-size: 15px;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: #000000;
-  border-bottom: 1px solid var(--border-dark);
-  padding-bottom: 4px;
-  margin-bottom: 14px;
-}
-
-/* Paragraphs & lists */
-.section-body {
-  font-size: 14px;
-  line-height: 1.6;
-  color: var(--text);
-}
-
-.summary-text {
-  font-size: 14.5px;
-  line-height: 1.65;
-  color: var(--text);
-}
-
-/* Skills list */
-.skills-grid {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.skill-row {
-  display: flex;
-  font-size: 14px;
-  line-height: 1.5;
-}
-
-.skill-label {
-  font-weight: 700;
-  width: 170px;
-  flex-shrink: 0;
-  color: #000000;
-}
-
-.skill-values {
-  color: var(--text);
-}
-
-/* Experience & Projects items */
-.cv-entry {
-  margin-bottom: 18px;
-}
-
-.cv-entry:last-child {
-  margin-bottom: 0;
-}
-
-.entry-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 4px 12px;
-  margin-bottom: 4px;
-}
-
-.entry-title {
-  font-size: 15px;
-  font-weight: 700;
-  color: #000000;
-}
-
-.entry-subtitle {
-  font-weight: 600;
-  color: var(--text-muted);
-}
-
-.entry-date {
-  font-size: 13px;
-  font-family: var(--font-mono);
-  font-weight: 600;
-  color: var(--text-light);
-}
-
-.entry-meta {
-  font-size: 13px;
-  color: var(--text-muted);
-  margin-bottom: 6px;
-}
-
-.bullet-list {
-  list-style: disc;
-  padding-left: 20px;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  font-size: 13.5px;
-  color: var(--text);
-}
-
-.bullet-list li {
-  line-height: 1.5;
-}
-
-.tech-tags {
-  font-size: 12px;
-  font-family: var(--font-mono);
-  color: var(--text-muted);
-  margin-top: 6px;
-}
-
-/* Back link footer */
-.cv-footer-nav {
-  text-align: center;
-  margin-top: 48px;
-  padding-top: 24px;
-  border-top: 1px solid var(--border);
-}
-
-/* ==========================================================================
-   PRINT / PDF STYLESHEET (@media print)
-   Optimized for 100% clean A4 or Letter physical printing and PDF export.
-   ========================================================================== */
-@page {
-  size: A4 portrait;
-  margin: 14mm 16mm 14mm 16mm;
-}
-
-@media print {
-  body {
-    background: #ffffff !important;
-    color: #000000 !important;
-    font-size: 9.5pt !important;
-    line-height: 1.4 !important;
-  }
-
-  .no-print,
-  .cv-toolbar,
-  .cv-footer-nav {
-    display: none !important;
-  }
-
-  .cv-document {
-    max-width: 100% !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    border: none !important;
-  }
-
-  .cv-header {
-    border-bottom: 1.5pt solid #000000 !important;
-    padding-bottom: 10pt !important;
-    margin-bottom: 12pt !important;
-  }
-
-  .cv-name {
-    font-size: 22pt !important;
-    margin-bottom: 3pt !important;
-  }
-
-  .cv-title {
-    font-size: 11pt !important;
-    margin-bottom: 6pt !important;
-  }
-
-  .cv-contact-row {
-    font-size: 8.5pt !important;
-    gap: 4pt 12pt !important;
-  }
-
-  .cv-section {
-    margin-bottom: 12pt !important;
-    page-break-inside: auto;
-  }
-
-  .section-title {
-    font-size: 10pt !important;
-    border-bottom: 1pt solid #000000 !important;
-    padding-bottom: 2pt !important;
-    margin-bottom: 6pt !important;
-  }
-
-  .summary-text {
-    font-size: 9pt !important;
-    line-height: 1.35 !important;
-  }
-
-  .skill-row {
-    font-size: 8.5pt !important;
-    line-height: 1.3 !important;
-  }
-
-  .skill-label {
-    width: 130pt !important;
-  }
-
-  .cv-entry {
-    margin-bottom: 8pt !important;
-    page-break-inside: avoid;
-    break-inside: avoid;
-  }
-
-  .entry-title {
-    font-size: 10pt !important;
-  }
-
-  .entry-subtitle {
-    font-size: 9pt !important;
-  }
-
-  .entry-date {
-    font-size: 8.5pt !important;
-  }
-
-  .bullet-list {
-    font-size: 8.5pt !important;
-    padding-left: 14pt !important;
-    gap: 2pt !important;
-  }
-
-  .tech-tags {
-    font-size: 7.5pt !important;
-  }
-
-  a {
-    text-decoration: none !important;
-    color: #000000 !important;
-  }
-}
-
-@media (max-width: 640px) {
-  .cv-document {
-    margin: 16px;
-    padding: 24px 20px;
-  }
-  .skill-row {
-    flex-direction: column;
-    gap: 2px;
-  }
-  .skill-label {
-    width: 100%;
-  }
-}
+*{box-sizing:border-box}
+body{margin:0;color:#17202d;background:#eef2f7;font:16px/1.4 Calibri,Arial,sans-serif}
+nav,main{max-width:840px;margin:auto}
+nav{display:flex;align-items:center;justify-content:space-between;padding:16px 0}
+a{color:#174880;text-decoration:none;overflow-wrap:anywhere}
+a:hover{text-decoration:underline}
+.download{background:#174880;color:white;border-radius:5px;padding:10px 17px;font-weight:600}
+main{padding:38px 52px 48px;background:#fff;margin-bottom:32px}
+h1,h2,h3,p{margin:0}
+h1{font-size:36px;letter-spacing:-.04em;line-height:1.1}
+.role{color:#174880;font-size:20px;font-weight:bold;margin:3px 0 8px}
+.contact{display:flex;flex-wrap:wrap;gap:2px 16px;font-size:15px}
+h2{text-transform:uppercase;color:#174880;font-size:17px;border-bottom:1px solid #a9b8cb;margin:19px 0 10px;padding-bottom:3px}
+h3{font-size:17px;line-height:1.3;margin-top:12px}
+h3 a{color:inherit}
+h3 span,.meta{color:#344559;font-size:15px;font-weight:400}
+ul{margin:4px 0 0;padding-left:19px}
+li{margin:3px 0}
+strong{margin-right:8px}
+@media(max-width:870px){nav{padding:12px 5%}main{padding:24px 5%}nav a{font-size:14px}.download{padding:10px}h1{font-size:30px}}
+@page{size:A4;margin:13mm}
+@media print{nav{display:none}body{background:white;font-size:10.5pt;line-height:1.2}main{padding:0;margin:0;max-width:none}h1{font-size:24pt}.role{font-size:14pt;margin:2pt 0}.contact,.meta,h3 span{font-size:10pt}h2{margin:10pt 0 5pt;font-size:12pt}h3{margin-top:6pt;font-size:11.5pt}ul{margin:2pt 0}li{margin:1pt 0}}
 </style>
 </head>
 <body>
-
-<!-- Web Toolbar (Hidden in Print) -->
-<header class="cv-toolbar no-print" aria-label="Resume Toolbar">
-  <a href="index.html" class="cv-toolbar-brand" aria-label="Return to portfolio homepage">
-    MA® <span>Muhammad Arsalan</span>
-  </a>
-  <div class="cv-toolbar-actions">
-    <a href="index.html" class="btn btn-secondary" aria-label="Return to Portfolio">
-      ← Back to Portfolio
-    </a>
-    <button type="button" class="btn btn-primary" onclick="window.print()" aria-label="Print or Save Resume as PDF">
-      Print / Save PDF
-    </button>
-  </div>
-</header>
-
-<!-- Main CV Container -->
-<main class="cv-document">
-
-  <!-- Header -->
-  <header class="cv-header">
-    <h1 class="cv-name">Muhammad Arsalan</h1>
-    <div class="cv-title">AI Engineer &middot; Autonomous Multi-Agent Systems &middot; Embodied Robotics</div>
-    
-    <div class="cv-contact-row">
-      <span class="cv-contact-item">
-        <strong>Email:</strong>&nbsp;<a href="mailto:arsalan.vault@gmail.com">arsalan.vault@gmail.com</a>
-      </span>
-      <span class="cv-contact-item">
-        <strong>WhatsApp:</strong>&nbsp;<a href="https://wa.me/923356157357" target="_blank" rel="noopener noreferrer">+92 335 6157357</a>
-      </span>
-      <span class="cv-contact-item">
-        <strong>Location:</strong>&nbsp;Peshawar, Pakistan (Open to Global Remote)
-      </span>
-      <span class="cv-contact-item">
-        <strong>GitHub:</strong>&nbsp;<a href="https://github.com/24pwai0015-max" target="_blank" rel="noopener noreferrer">github.com/24pwai0015-max</a>
-      </span>
-      <span class="cv-contact-item">
-        <strong>LinkedIn:</strong>&nbsp;<a href="https://www.linkedin.com/in/muhammad-arsalan-a16546384" target="_blank" rel="noopener noreferrer">linkedin.com/in/muhammad-arsalan</a>
-      </span>
-      <span class="cv-contact-item">
-        <strong>Portfolio:</strong>&nbsp;<a href="https://portfolio-website-nine-alpha-75.vercel.app" target="_blank" rel="noopener noreferrer">portfolio-website-nine-alpha-75.vercel.app</a>
-      </span>
-    </div>
-  </header>
-
-  <!-- Professional Summary -->
-  <section class="cv-section" aria-labelledby="sec-summary">
-    <h2 class="section-title" id="sec-summary">Professional Summary</h2>
-    <p class="summary-text">
-      Hi! I am an AI Engineer passionate about designing autonomous multi-agent pipelines, machine learning systems, and robotics architectures. I love turning complex ideas into reliable, practical software and hardware implementations with clean code and smart design. Whether architecting agentic workflows with FastAPI, training NLP and ML pipelines, or implementing closed-loop Sense &rarr; Think &rarr; Act control loops for physical robotics, I bring rigorous curiosity, rapid execution, and a friendly, collaborative approach to engineering teams.
-    </p>
-  </section>
-
-  <!-- Technical Skills -->
-  <section class="cv-section" aria-labelledby="sec-skills">
-    <h2 class="section-title" id="sec-skills">Technical Skills</h2>
-    <div class="skills-grid">
-      <div class="skill-row">
-        <span class="skill-label">Programming Languages:</span>
-        <span class="skill-values">Python (Advanced), C (Fundamentals), SQL</span>
-      </div>
-      <div class="skill-row">
-        <span class="skill-label">AI &amp; Machine Learning:</span>
-        <span class="skill-values">LLM Orchestration, Prompt Architecture, Text Classification, Scikit-Learn, Model Evaluation, NLP Pipelines</span>
-      </div>
-      <div class="skill-row">
-        <span class="skill-label">Agentic Frameworks:</span>
-        <span class="skill-values">Multi-Agent Workflow Design, Tool Invocation &amp; Calling, Long-Term Memory Pipelines, Deterministic Routing</span>
-      </div>
-      <div class="skill-row">
-        <span class="skill-label">Backend &amp; APIs:</span>
-        <span class="skill-values">FastAPI, REST APIs, Server-Sent Events (SSE), SQLite, Modular Architecture</span>
-      </div>
-      <div class="skill-row">
-        <span class="skill-label">Data Science &amp; Analytics:</span>
-        <span class="skill-values">NumPy, Pandas, Exploratory Data Analysis (EDA), Feature Engineering, Matplotlib, Seaborn</span>
-      </div>
-      <div class="skill-row">
-        <span class="skill-label">Robotics &amp; Hardware:</span>
-        <span class="skill-values">Multi-DOF Kinematics, Sensors &amp; Actuators, Motor Control Systems, Closed-Loop Telemetry, Embedded Control</span>
-      </div>
-      <div class="skill-row">
-        <span class="skill-label">Tools &amp; Environments:</span>
-        <span class="skill-values">Git, GitHub, Linux / Ubuntu, VS Code, Google AI Studio, VirtualBox</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- Experience -->
-  <section class="cv-section" aria-labelledby="sec-experience">
-    <h2 class="section-title" id="sec-experience">Experience</h2>
-
-    <article class="cv-entry">
-      <div class="entry-header">
-        <div>
-          <span class="entry-title">FlyRank AI</span> &middot; <span class="entry-subtitle">AI / NLP Engineering Intern</span>
-        </div>
-        <span class="entry-date">2024 — 2025</span>
-      </div>
-      <div class="entry-meta">Remote Internship</div>
-      <ul class="bullet-list">
-        <li>Engineered and evaluated production-ready machine learning and NLP pipelines for automated text classification and processing.</li>
-        <li>Conducted rigorous dataset curation, preprocessing, and performance benchmarking across diverse model architectures.</li>
-        <li>Collaborated on AI workflow design, integrating structured data extraction and evaluation metrics to ensure reliable outputs.</li>
-      </ul>
-    </article>
-
-    <article class="cv-entry">
-      <div class="entry-header">
-        <div>
-          <span class="entry-title">Independent AI Engineer</span> &middot; <span class="entry-subtitle">Systems Architecture &amp; Research</span>
-        </div>
-        <span class="entry-date">2024 — Present</span>
-      </div>
-      <div class="entry-meta">Peshawar, Pakistan &middot; Global Remote</div>
-      <ul class="bullet-list">
-        <li>Architected and developed <strong>Robotics Hub</strong>, an autonomous hardware-software robotics platform featuring multi-DOF kinematics and closed-loop motor drivers.</li>
-        <li>Built <strong>Nexus AI</strong>, a multimodal agent orchestration platform using FastAPI with dynamic tool calling and persistent memory.</li>
-        <li>Published open-source data science, EDA, and machine learning repositories demonstrating clean code standards and repeatable evaluation workflows.</li>
-      </ul>
-    </article>
-  </section>
-
-  <!-- Projects -->
-  <section class="cv-section" aria-labelledby="sec-projects">
-    <h2 class="section-title" id="sec-projects">Featured Projects</h2>
-
-    <article class="cv-entry">
-      <div class="entry-header">
-        <div>
-          <span class="entry-title">Robotics Hub</span> &middot; <span class="entry-subtitle">Autonomous Robotics &amp; Hardware Architecture</span>
-        </div>
-        <span class="entry-date">2026</span>
-      </div>
-      <ul class="bullet-list">
-        <li>Designed a comprehensive hardware-software robotics framework implementing an active Sense &rarr; Think &rarr; Act control cycle.</li>
-        <li>Integrated multi-degree-of-freedom (multi-DOF) kinematics calculations with closed-loop motor drivers and real-time telemetry streaming.</li>
-      </ul>
-      <div class="tech-tags">Tech: Python, Robotics Kinematics, Motor Drivers, Sensors, Telemetry</div>
-    </article>
-
-    <article class="cv-entry">
-      <div class="entry-header">
-        <div>
-          <span class="entry-title">Nexus AI</span> &middot; <span class="entry-subtitle">Autonomous Multi-Agent Automation Platform</span>
-        </div>
-        <span class="entry-date">2025</span>
-      </div>
-      <ul class="bullet-list">
-        <li>Built a high-performance FastAPI backend orchestrating multi-agent collaboration with structured routing and fallback strategies.</li>
-        <li>Implemented persistent memory pipelines and dynamic tool execution to enable contextual, multi-turn reasoning workflows.</li>
-      </ul>
-      <div class="tech-tags">Tech: Python, FastAPI, Multi-Agent Orchestration, LLM APIs, SSE Streaming, SQLite</div>
-    </article>
-
-    <article class="cv-entry">
-      <div class="entry-header">
-        <div>
-          <span class="entry-title">FlyRank ML Pipeline</span> &middot; <span class="entry-subtitle">Production Machine Learning &amp; NLP</span>
-        </div>
-        <span class="entry-date">2024</span>
-      </div>
-      <ul class="bullet-list">
-        <li>Engineered automated classification workflows with comprehensive data cleaning, feature extraction, and validation scoring.</li>
-        <li>Created repeatable evaluation pipelines providing clear confusion matrix metrics and model interpretability.</li>
-      </ul>
-      <div class="tech-tags">Tech: Python, Scikit-Learn, Pandas, NLP, Model Evaluation, Data Pipelines</div>
-    </article>
-
-    <article class="cv-entry">
-      <div class="entry-header">
-        <div>
-          <span class="entry-title">Data Analytics &amp; EDA</span> &middot; <span class="entry-subtitle">Statistical Analysis &amp; Feature Engineering</span>
-        </div>
-        <span class="entry-date">2024</span>
-      </div>
-      <ul class="bullet-list">
-        <li>Analyzed multi-variable datasets to uncover distributions, mitigate outliers, and engineer predictive features for ML models.</li>
-        <li>Created clear, publication-quality visual storytelling charts translating statistical findings into actionable engineering insights.</li>
-      </ul>
-      <div class="tech-tags">Tech: NumPy, Pandas, Matplotlib, Seaborn, Statistical Modeling, EDA</div>
-    </article>
-  </section>
-
-  <!-- Education -->
-  <section class="cv-section" aria-labelledby="sec-education">
-    <h2 class="section-title" id="sec-education">Education</h2>
-
-    <article class="cv-entry">
-      <div class="entry-header">
-        <div>
-          <span class="entry-title">Bachelor of Science in Artificial Intelligence (BS AI)</span>
-        </div>
-        <span class="entry-date">2023 — Present</span>
-      </div>
-      <div class="entry-meta">Intensive 4-Semester Coursework &amp; Academic Research</div>
-      <ul class="bullet-list">
-        <li>Core Focus: Autonomous Multi-Agent Systems, Neural Networks, Statistical Modeling, Robot Kinematics, Classical Machine Learning, and Data Structures.</li>
-        <li>Independent Systems Research: Building physical embodied robotics prototypes and LLM reasoning pipelines.</li>
-      </ul>
-    </article>
-  </section>
-
-  <!-- Footer Link -->
-  <div class="cv-footer-nav no-print">
-    <a href="index.html" class="btn btn-secondary">
-      ← Back to Portfolio Homepage
-    </a>
-  </div>
-
+<nav><a href="/">← Portfolio</a><a class="download" href="/Muhammad-Arsalan-CV.pdf" download="Muhammad-Arsalan-CV.pdf">Download CV (PDF) ↓</a></nav>
+<main>
+<h1>Muhammad Arsalan</h1>
+<p class="role">Applied AI Engineer</p>
+<div class="contact"><span>Peshawar, Pakistan</span><a href="tel:+923356157357">+92 335 6157357</a><a href="mailto:arsalan.vault@gmail.com">arsalan.vault@gmail.com</a></div>
+<div class="contact"><a href="https://github.com/24pwai0015-max">github.com/24pwai0015-max</a><a href="https://www.linkedin.com/in/muhammad-arsalan-a16546384">linkedin.com/in/muhammad-arsalan-a16546384</a><a href="https://portfolio-website-nine-alpha-75.vercel.app/">Portfolio</a></div>
+<h2>Experience</h2>
+<h3><a href="https://github.com/24pwai0015-max/flyrank-ml-muhammad-arsalan">Machine Learning Engineering Intern | FlyRank Corp.</a></h3>
+<p class="meta">July 2026 – August 2026 | Remote</p>
+<ul>
+<li>Built a Python pipeline to rank 30,000 anonymized web pages for editorial review using search traffic, content age and engagement data.</li>
+<li>Removed features that leaked the target label and held out entire clients to compare logistic regression, decision tree and random forest models.</li>
+<li>Identified 37 declining pages in the random forest’s top 50 picks, compared with 12 for the rules-based baseline (74% vs. 24% Precision@50).</li>
+</ul>
+<h2>Selected projects</h2>
+<h3><a href="https://github.com/24pwai0015-max/ann-and-deep-learning/tree/main/projects/DuneSense">DuneSense</a> <span>| Robotics simulation, TensorFlow, Keras, Three.js</span></h3>
+<ul>
+<li>Co-developed a simulated delivery rover that uses a convolutional neural network (CNN) to recognize flooring and a multilayer perceptron (MLP) to forecast battery charge.</li>
+<li>Compared four CNNs and three MLPs across 750 simulated runs with a teammate. The indoor model identified tile and carpet correctly in 127 of 149 real test photos.</li>
+</ul>
+<h3><a href="https://github.com/24pwai0015-max/nexus-ai">Nexus AI</a> <span>| Python, FastAPI, SQLite</span></h3>
+<ul>
+<li>Built a FastAPI gateway with rule-based routing for chat, web search and image generation. Added streaming responses, persistent SQLite sessions and a Python SDK.</li>
+</ul>
+<h3><a href="https://github.com/24pwai0015-max/ai-attendance-system">AI Attendance System</a> <span>| Computer vision, OpenCV, Streamlit</span></h3>
+<ul>
+<li>Built a local attendance app using Haar cascades for face detection and Local Binary Patterns Histograms (LBPH) for recognition. Added tests for duplicate check-ins and record deletion.</li>
+</ul>
+<h3><a href="https://github.com/24pwai0015-max/data-mining/tree/main/projects/wine-hierarchical-clustering">Wine Clustering</a> <span>| SciPy, scikit-learn, Streamlit</span></h3>
+<ul>
+<li>Compared four hierarchical clustering methods on 5,320 wine samples. Ward linkage achieved 97.14% cluster purity when evaluated against red and white wine labels.</li>
+</ul>
+<h3><a href="https://github.com/24pwai0015-max/data-analytics">Data Analytics Portfolio</a> <span>| Python, pandas, Matplotlib, Seaborn</span></h3>
+<ul>
+<li>Analyzed 8,921 Zomato listings and built two dashboards comparing prices and ratings.</li>
+<li>Visualized Netflix catalog additions over time and compared genres and countries of origin.</li>
+<li>Cleaned Titanic passenger data and built dashboards comparing survival rates by class and sex.</li>
+</ul>
+<h3><a href="https://github.com/24pwai0015-max/roboNova">RoboNova</a> <span>| Ongoing robotics project</span></h3>
+<ul>
+<li>Documenting motor control, sensor selection and power distribution for a proposed service robot.</li>
+</ul>
+<h2>Technical skills</h2>
+<p><strong>Programming</strong> Python, SQL, JavaScript</p>
+<p><strong>Machine learning</strong> scikit-learn, TensorFlow, Keras, OpenCV, feature engineering, model evaluation</p>
+<p><strong>Data analysis</strong> NumPy, pandas, Matplotlib, Seaborn, exploratory data analysis</p>
+<p><strong>Development</strong> FastAPI, REST APIs, SQLite, Streamlit, Git, GitHub, Jupyter</p>
+<h2>Education</h2>
+<h3>Bachelor of Science in Artificial Intelligence | In progress</h3>
+<p>University of Engineering and Technology (UET), Peshawar, Pakistan</p>
 </main>
-
 </body>
 </html>
